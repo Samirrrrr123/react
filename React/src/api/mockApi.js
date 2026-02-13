@@ -1,6 +1,18 @@
 const STORAGE_KEY = 'todos-mock-api';
 const DELAY_MS = 400;
 
+function generateId() {
+  if (typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function') {
+    return crypto.randomUUID();
+  }
+
+  return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, (c) => {
+    const r = (Math.random() * 16) | 0;
+    const v = c === 'x' ? r : (r & 0x3) | 0x8;
+    return v.toString(16);
+  });
+}
+
 function getStoredTodos() {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
@@ -33,7 +45,7 @@ export async function createTodo(title) {
   try {
     const todos = getStoredTodos();
     const newTodo = {
-      id: crypto.randomUUID(),
+      id: generateId(),
       title: title.trim(),
       completed: false,
       createdAt: new Date().toISOString(),
